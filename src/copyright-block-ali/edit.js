@@ -13,6 +13,7 @@ import { __ } from '@wordpress/i18n';
  */
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
+import { useEffect } from 'react';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -32,11 +33,20 @@ import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
 
 // console.log(attributes); // view all given attrs
 
-export default function Edit({attributes, setAttributes}) {
+export default function Edit( {attributes, setAttributes} ) {
 	// Get the current year
 	const currentYear = new Date().getFullYear().toString();
 	// Get and store attributes
-	const { showStartingYear, startingYear } = attributes;
+	const { showStartingYear, startingYear, fallbackCurrentYear } = attributes;
+
+	// When the block loads, set the fallbackCurrentYear attribute to the
+	// current year if it's not already set.
+	useEffect( () => {
+		if ( currentYear !== fallbackCurrentYear ) {
+			setAttributes( { fallbackCurrentYear: currentYear } );
+		}
+	}, [ currentYear, fallbackCurrentYear, setAttributes ] );
+	
 
 	let displayDate;
 	if ( showStartingYear && startingYear ) {

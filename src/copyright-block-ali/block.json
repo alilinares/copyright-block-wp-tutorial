@@ -8,6 +8,9 @@
 	"description": "Displays your site's copyright date.",
 	"example": {},
 	"attributes": {
+		"fallbackCurrentYear":{
+			"type": "string"
+		},
 		"startingYear": {
 			"type": "string"
 		},

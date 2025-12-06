@@ -13,6 +13,9 @@ return array(
 			
 		),
 		'attributes' => array(
+			'fallbackCurrentYear' => array(
+				'type' => 'string'
+			),
 			'startingYear' => array(
 				'type' => 'string'
 			),
